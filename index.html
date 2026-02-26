@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRICOLATES - Le bon pro au bon moment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #4A9FE8;
+            --dark: #2E7BC4;
+            --accent: #F4A261;
+            --text: #2D3748;
+            --light: #F7FAFC;
+            --white: #FFFFFF;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo img {
+            width: 40px;
+            height: 40px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(74, 159, 232, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        /* Hero */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #E8F4FD 0%, #F0F9FF 100%);
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .hero h1 {
+            font-size: 56px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #4A5568;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        
+        .search-box input, .search-box select {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            font-size: 16px;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(74, 159, 232, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 50px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        
+        .section-title {
+            font-size: 42px;
+            margin-bottom: 16px;
+        }
+        
+        .section-subtitle {
+            font-size: 18px;
+            color: #718096;
+        }
+        
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+        
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        
+        .service-card p {
+            color: #718096;
+            margin-bottom: 16px;
+        }
+        
+        .service-meta {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 16px;
+            border-top: 1px solid #E2E8F0;
+            font-size: 14px;
+        }
+        
+        .service-count {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* Pros Grid */
+        .pros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        
+        .pro-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .pro-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+        
+        .pro-avatar {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+        }
+        
+        .pro-info {
+            padding: 20px;
+        }
+        
+        .pro-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+        
+        .pro-name {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .verified {
+            background: var(--primary);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        .pro-service {
+            color: #718096;
+            margin-bottom: 12px;
+        }
+        
+        .pro-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .rating-stars {
+            color: #F59E0B;
+        }
+        
+        .pro-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        
+        .footer-logo img {
+            width: 40px;
+        }
+        
+        footer h4 {
+            margin-bottom: 16px;
+        }
+        
+        footer ul {
+            list-style: none;
+        }
+        
+        footer li {
+            margin-bottom: 8px;
+        }
+        
+        footer a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <a href="#" class="logo">
+                    <img src="images/logo.jpg" alt="BRICOLATES">
+                    <span>BRICOLATES</span>
+                </a>
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#pros">Nos Pros</a></li>
+                    <li><a href="#tarifs">Tarifs</a></li>
+                </ul>
+                <div>
+                    <button class="btn btn-primary">Connexion</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="accueil">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <h1>
+                        Le bon <span class="text-gradient">professionnel</span><br>
+                        au bon <span class="text-gradient">moment</span>
+                    </h1>
+                    <p>
+                        Trouvez des artisans vérifiés près de chez vous en moins de 10 minutes. 
+                        Plomberie, électricité, ménage, peinture... Plus de 1000 professionnels 
+                        certifiés dans toutes les grandes villes du Maroc.
+                    </p>
+                    <div class="search-box">
+                        <input type="text" placeholder="Quel service cherchez-vous ?" id="searchInput">
+                        <select id="citySelect">
+                            <option value="">📍 Ville</option>
+                            <option value="casablanca">Casablanca</option>
+                            <option value="rabat">Rabat</option>
+                            <option value="kenitra">Kénitra</option>
+                            <option value="marrakech">Marrakech</option>
+                            <option value="tanger">Tanger</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="search()">Rechercher</button>
+                    </div>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="users">15000</div>
+                            <div class="stat-label">Utilisateurs actifs</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="pros">1000</div>
+                            <div class="stat-label">Pros vérifiés</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">4.8</div>
+                            <div class="stat-label">⭐ Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <p style="font-size: 150px; text-align: center;">📱</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Nos Services</div>
+                <h2 class="section-title">Tous les services à votre portée</h2>
+                <p class="section-subtitle">Plus de 20 catégories avec des professionnels vérifiés</p>
+            </div>
+            <div class="services-grid" id="servicesGrid"></div>
+        </div>
+    </section>
+
+    <section id="pros" style="background: var(--light);">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Nos Professionnels</div>
+                <h2 class="section-title">Rencontrez nos meilleurs artisans</h2>
+                <p class="section-subtitle">Tous vérifiés et certifiés</p>
+            </div>
+            <div class="pros-grid" id="prosGrid"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">
+                        <img src="images/logo.jpg" alt="BRICOLATES">
+                        <span>BRICOLATES</span>
+                    </div>
+                    <p>Le bon pro au bon moment</p>
+                </div>
+                <div>
+                    <h4>Produit</h4>
+                    <ul>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#pros">Nos Pros</a></li>
+                        <li><a href="#tarifs">Tarifs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Entreprise</h4>
+                    <ul>
+                        <li><a href="#">À propos</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Carrières</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Centre d'aide</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 BRICOLATES. Tous droits réservés.</p>
+                <p>🇲🇦 Créé par Ismail, Anass, Hamza & Yassine</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Services Data
+        const services = [
+            { icon: '🔧', name: 'Plomberie', desc: 'Réparation, installation, débouchage', count: '120+', price: '100 DH/h' },
+            { icon: '⚡', name: 'Électricité', desc: 'Installation, dépannage, normes', count: '95+', price: '120 DH/h' },
+            { icon: '🎨', name: 'Peinture', desc: 'Intérieur/extérieur, décoration', count: '80+', price: '80 DH/h' },
+            { icon: '🧹', name: 'Ménage', desc: 'Maison, bureau, après travaux', count: '150+', price: '60 DH/h' },
+            { icon: '📦', name: 'Déménagement', desc: 'Transport, emballage, meubles', count: '60+', price: 'Sur devis' },
+            { icon: '🔨', name: 'Bricolage', desc: 'Montage meuble, petits travaux', count: '110+', price: '80 DH/h' },
+            { icon: '❄️', name: 'Climatisation', desc: 'Installation, entretien, réparation', count: '45+', price: '150 DH/h' },
+            { icon: '🌱', name: 'Jardinage', desc: 'Entretien, taille, plantation', count: '70+', price: '100 DH/h' }
+        ];
+
+        // Professionals Data
+        const professionals = [
+            { name: 'Karim Benani', service: 'Électricien', city: 'Casablanca', rating: 4.9, reviews: 127, price: '150 DH/h', verified: true },
+            { name: 'Fatima Alaoui', service: 'Ménage', city: 'Casablanca', rating: 4.8, reviews: 98, price: '80 DH/h', verified: true },
+            { name: 'Mohamed Tazi', service: 'Plombier', city: 'Casablanca', rating: 4.7, reviews: 85, price: '120 DH/h', verified: true },
+            { name: 'Ahmed Hassani', service: 'Peintre', city: 'Rabat', rating: 5.0, reviews: 112, price: '100 DH/h', verified: true },
+            { name: 'Sara Idrissi', service: 'Ménage', city: 'Rabat', rating: 4.9, reviews: 76, price: '70 DH/h', verified: true },
+            { name: 'Youssef Bennani', service: 'Électricien', city: 'Rabat', rating: 4.8, reviews: 91, price: '140 DH/h', verified: true },
+            { name: 'Hassan Alami', service: 'Plombier', city: 'Kénitra', rating: 4.7, reviews: 64, price: '110 DH/h', verified: true },
+            { name: 'Amina Slimani', service: 'Ménage', city: 'Kénitra', rating: 4.9, reviews: 58, price: '75 DH/h', verified: true },
+            { name: 'Rachid Mekouar', service: 'Bricolage', city: 'Kénitra', rating: 4.6, reviews: 42, price: '90 DH/h', verified: false },
+            { name: 'Omar Benjelloun', service: 'Jardinage', city: 'Marrakech', rating: 4.8, reviews: 71, price: '120 DH/h', verified: true },
+            { name: 'Laila Fassi', service: 'Ménage', city: 'Marrakech', rating: 5.0, reviews: 89, price: '80 DH/h', verified: true },
+            { name: 'Samir Berrada', service: 'Climatisation', city: 'Marrakech', rating: 4.7, reviews: 53, price: '180 DH/h', verified: true }
+        ];
+
+        // Render Services
+        function renderServices() {
+            const grid = document.getElementById('servicesGrid');
+            grid.innerHTML = services.map(s => `
+                <div class="service-card">
+                    <div class="service-icon">${s.icon}</div>
+                    <h3>${s.name}</h3>
+                    <p>${s.desc}</p>
+                    <div class="service-meta">
+                        <span class="service-count">${s.count} pros</span>
+                        <span>${s.price}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Professionals
+        function renderPros() {
+            const grid = document.getElementById('prosGrid');
+            grid.innerHTML = professionals.map(p => `
+                <div class="pro-card">
+                    <div class="pro-avatar"></div>
+                    <div class="pro-info">
+                        <div class="pro-header">
+                            <div class="pro-name">${p.name}</div>
+                            ${p.verified ? '<div class="verified">✓ Vérifié</div>' : ''}
+                        </div>
+                        <div class="pro-service">${p.service} • ${p.city}</div>
+                        <div class="pro-rating">
+                            <span class="rating-stars">⭐ ${p.rating}</span>
+                            <span>(${p.reviews} avis)</span>
+                        </div>
+                        <div class="pro-price">${p.price}</div>
+                        <button class="btn btn-primary" style="width: 100%;">Réserver</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Search Function
+        function search() {
+            const service = document.getElementById('searchInput').value;
+            const city = document.getElementById('citySelect').value;
+            alert(`Recherche: ${service || 'Tous services'} à ${city || 'Toutes villes'}`);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderServices();
+            renderPros();
+            
+            // Animate counters
+            animateValue('users', 0, 15000, 2000);
+            animateValue('pros', 0, 1000, 2000);
+        });
+
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            const range = end - start;
+            const increment = end > start ? 1 : -1;
+            const stepTime = Math.abs(Math.floor(duration / range));
+            let current = start;
+            const timer = setInterval(() => {
+                current += increment * 50;
+                if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+                    current = end;
+                    clearInterval(timer);
+                }
+                obj.textContent = current.toLocaleString();
+            }, stepTime);
+        }
+
+        console.log('✅ BRICOLATES - Site chargé avec succès!');
+        console.log('📊 Services:', services.length);
+        console.log('👷 Professionnels:', professionals.length);
+    </script>
+</body>
+</html>
